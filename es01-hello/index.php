@@ -20,7 +20,7 @@
 
 // TODO 1
 $name = "Alex";
-$course = "Ingegnerie dei Sistemi Web"
+$course = "Ingegneria dei Sistemi Web"
 ?>
 <!DOCTYPE html>
 <html lang="it">
@@ -35,7 +35,7 @@ $course = "Ingegnerie dei Sistemi Web"
         <p class="eyebrow">Esercizio 01</p>
         <h1><?= "Ciao . $name . !" ?></h1>
         <p><?= "Benvenuto al corso di . $course . !" ?></p>
-        <p class="muted"><?= "Oggi è il date{"d/m/Y"} ?></p>
+        <p class="muted">Oggi è il <?= date("d/m/Y") ?></p>
 
         <!-- Esempio già pronto: echo stampa il risultato di una funzione -->
         <p class="muted">Pagina generata da PHP <?php echo phpversion(); ?></p>
