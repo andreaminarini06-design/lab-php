@@ -35,9 +35,17 @@ if($hour < 12){
     $greeting = "Buonasera";
 }
 // TODO 3
-
+if($grade < 18){
+    $verdict = "Non superato";
+} elseif ($hour < 27){
+    $verdict = "Superato";
+} elseif ($grade < 30) {
+    $verdict = "Buonasera";
+} else {
+    $verdict = "Il massimo!";
+}
 // TODO 4
-
+$gradeClass = $grade >= 18 ? "ok" : "ko";
 ?>
 <!DOCTYPE html>
 <html lang="it">
@@ -50,13 +58,13 @@ if($hour < 12){
 <body>
     <main>
         <p class="eyebrow">Esercizio 03</p>
-        <h1><!-- TODO 2 --></h1>
+        <h1><?php echo $greeting . "!" ?></h1>
         <p class="muted">Sono le <?php echo date("H:i"); ?></p>
 
         <div class="card">
             <!-- TODO 4: nella class di <strong> aggiungi $gradeClass -->
-            <p>Voto: <strong class="grade"><?php echo $grade; ?></strong></p>
-            <p><!-- TODO 3: stampa qui $verdict --></p>
+            <p>Voto: <strong class="grade <?= $gradeClass ?> "><?php echo $grade; ?></strong></p>
+            <p><?php echo $verdict ?></p>
         </div>
     </main>
 </body>
