@@ -21,7 +21,7 @@
  *           git log --oneline     (guarda la storia dei commit)
  */
 
-$size = 10; // quante righe e quante colonne
+$size = 12; // quante righe e quante colonne
 
 ?>
 <!DOCTYPE html>
@@ -40,12 +40,24 @@ $size = 10; // quante righe e quante colonne
 
         <table class="times">
             <tr>
-                <th>×</th>
-                <!-- TODO 1: una <th> per ogni colonna, da 1 a $size -->
-                    for (): … endfor
+                <?php for ($x = 0; $x <= $size; $x++): ?>
+                    <th><?= $x ?></th>
+                <?php endfor; ?>
             </tr>
             <!-- TODO 2: una <tr> per ogni riga. Dentro: una <th> con il numero
                  della riga e poi una <td> per ogni colonna, con riga × colonna -->
+            <?php for ($row = 1; $row <= $size; $row++): ?>
+                <tr>
+                    <th><?= $row ?></th>
+                    <?php for ($col = 1; $col <= $size; $col++): ?>
+                        <?php if ($row==$col): ?>
+                            <td class="highlight"><?= $row * $col ?></td>
+                        <?php else: ?>
+                            <td><?= $row * $col ?></td>
+                        <?php endif; ?>
+                    <?php endfor; ?>
+                </tr>
+            <?php endfor; ?>
             <!-- TODO 3: le celle con riga uguale a colonna hanno class="highlight" -->
         </table>
     </main>
