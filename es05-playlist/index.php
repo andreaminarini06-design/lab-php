@@ -22,9 +22,11 @@
 $songs = ["Vita spericolata", "Azzurro", "La cura", "Albachiara"];
 
 // TODO 1
-
+array_push($songs, "Villain");
+array_push($songs, "Aizo");
 // TODO 4
-
+$sorted = $songs;
+sort($sorted);
 ?>
 <!DOCTYPE html>
 <html lang="it">
@@ -38,24 +40,28 @@ $songs = ["Vita spericolata", "Azzurro", "La cura", "Albachiara"];
     <main>
         <p class="eyebrow">Esercizio 05</p>
         <h1>La mia playlist</h1>
-        <p class="muted"><!-- TODO 2 --> canzoni</p>
+        <p class="muted"><?php echo count($songs) ?> canzoni</p>
 
         <div class="grid">
             <div class="card">
                 <h2>In ordine di aggiunta</h2>
                 <ol>
-                    <!-- TODO 3 -->
+                    <?php foreach ($songs as $key => $value): ?>
+                        <li> <?= $value ?> </li>
+                    <?php endforeach; ?>
                 </ol>
             </div>
             <div class="card">
                 <h2>In ordine alfabetico</h2>
                 <ol>
-                    <!-- TODO 4 -->
+                    <?php foreach ($sorted as $key => $value): ?>
+                        <li> <?= $value ?> </li>
+                    <?php endforeach; ?>
                 </ol>
             </div>
         </div>
 
-        <p class="muted">Bonus · prima: <!-- ... -->, ultima: <!-- ... --></p>
+        <p class="muted">Bonus · prima: <?= $songs[0] ?>, ultima: <?= $songs[count($songs)-1] ?></p>
     </main>
 </body>
 </html>
