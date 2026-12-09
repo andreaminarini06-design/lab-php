@@ -27,25 +27,43 @@ declare(strict_types=1);
 function shout(string $text): string
 {
     // TODO 1
-    return "";
+    return strtoupper($text) . "!";
 }
 
 function vatPrice(float $price, float $vat = 22): float
 {
     // TODO 2
-    return 0.0;
+    return $price + ($price * $vat / 100);
 }
 
 function average(array $numbers): float
 {
     // TODO 3
-    return 0.0;
+    if(count($numbers) != 0){
+        $average = 0;
+        for ($i=0; $i < count($numbers); $i++) { 
+            $average += $numbers[$i];
+        }
+        return $average/count($numbers);
+    } else {
+        return 0.0;
+    }
+    
 }
 
 function isPalindrome(string $word): bool
 {
     // TODO 4
-    return false;
+    $word = strtolower(str_replace(" ", "", $word));
+    $a = "";
+     for ($i = strlen($word) - 1; $i >= 0; $i--) {
+            $a = $a . $word[$i];
+    }
+    if ($a == $word) {
+        return true;
+    } else {
+        return false;
+    }
 }
 
 // Bonus: togli il commento alla riga qui sotto. Cosa succede con strict_types?
