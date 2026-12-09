@@ -37,7 +37,10 @@ $movies = [
 
 // TODO 4
 $average = 0;
-
+foreach ($movies as $movie) {
+    $average += $movie["rating"];
+}
+$average = round($average / count($movies), 1);
 ?>
 <!DOCTYPE html>
 <html lang="it">
@@ -54,13 +57,21 @@ $average = 0;
 
         <h2>In evidenza</h2>
         <dl class="card">
-            <!-- TODO 1 -->
+            <?php foreach ($featured as $key => $value): ?>
+            <dt><?= $key ?></dt> <dd><?= $value ?></dd> 
+            <?php endforeach; ?>
         </dl>
 
         <h2>Tutti i film</h2>
         <table>
             <tr><th>Titolo</th><th>Anno</th><th>Regista</th><th>Voto</th></tr>
-            <!-- TODO 2 e TODO 3 -->
+            <?php foreach ($movies as $key => $movie): ?>
+                <tr class="<?= $movie["rating"] >= 8.5 ? 'highlight' : '' ?>">
+                <?php foreach ($movie as $key => $value): ?>
+                    <td><?= $value ?></td>
+                <?php endforeach; ?>
+                </tr>
+            <?php endforeach; ?>
         </table>
 
         <p class="muted">Media dei voti: <?= $average ?></p>
